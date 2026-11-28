@@ -1,58 +1,58 @@
 # NyashkOpto v1.2.0
 
-- Нова панель під основною: можна налаштувати, як компресор ловить гучні вступи.
-  - **ONSET: VINTAGE / SOFT / FIRM**. VINTAGE: як справжній LA-2A, перші 10–20 мс гучного вступу пролазять (удар, панч). SOFT: трохи пропускає (до ~4 дБ). FIRM: без сплеску (до ~2 дБ), як у 1.1.0, і це стандарт.
-  - **ATTACK**: швидкість атаки, 2,5–40 мс (10 мс = класична оптика, атака лишається залежною від сигналу).
-  - **RELEASE**: швидкість обох ступенів відпускання, 15–240 мс (60 мс = класична оптика: швидка частина 60 мс, повільна 0,5–5 с).
-  - **SC HPF**: фільтр низу в детекторі (OFF, 20–400 Гц). Бас більше не «качає» компресію, а сам звук не фільтрується.
-  - Екран **ENVELOPE**: показує, що зробить компресор з гучним вступом з твоїми налаштуваннями, і скільки дБ сплеску пролазить.
-- Вікно стало вищим (800×610). Старі проєкти відкриються з новим розміром, налаштування звуку в них не зміняться: за замовчуванням FIRM, 10 мс, 60 мс, SC HPF OFF, тобто як у 1.1.0.
+- A new panel under the main one: you can set how the compressor catches loud entries.
+  - **ONSET: VINTAGE / SOFT / FIRM**. VINTAGE: like a real LA-2A, the first 10–20 ms of a loud entry get through (the hit, the punch). SOFT: lets a little through (up to ~4 dB). FIRM: no spike (up to ~2 dB), as in 1.1.0, and this is the default.
+  - **ATTACK**: attack speed, 2.5–40 ms (10 ms = classic opto, the attack stays program-dependent).
+  - **RELEASE**: speed of both release stages, 15–240 ms (60 ms = classic opto: a fast part of 60 ms, a slow one of 0.5–5 s).
+  - **SC HPF**: a low-cut filter in the detector (OFF, 20–400 Hz). The bass no longer "pumps" the compression, and the sound itself is not filtered.
+  - The **ENVELOPE** screen: shows what the compressor will do with a loud entry at your settings, and how many dB of spike get through.
+- The window is taller (800×610). Old projects open at the new size, their sound settings do not change: the defaults are FIRM, 10 ms, 60 ms, SC HPF OFF, i.e. as in 1.1.0.
 
 # NyashkOpto v1.1.0
 
-- Немає більше різкого сплеску, коли вокал (чи будь-що) гучно вступає після тиші. Раніше повільна оптика пропускала перші 10–20 мс майже без компресії: на 5–21 дБ гучніше, ніж далі. Тепер швидкий детектор піків із «поглядом наперед» на 2 мс одразу підтягує компресію туди, куди вона й так прийшла б: сплеск 1–2 дБ.
-- Звичайна робота оптики не змінилась (середня компресія на співі в межах 0,2 дБ): те саме плавне «дихання» і двоступеневе відпускання.
-- Затримка 2 мс (DAW компенсує її автоматично).
+- No more sharp spike when a vocal (or anything) comes in loud after silence. Before, the slow opto let the first 10–20 ms through almost uncompressed: 5–21 dB louder than what followed. Now a fast peak detector with a 2 ms look-ahead immediately brings the compression to where it would have got anyway: a spike of 1–2 dB.
+- The normal opto behaviour is unchanged (average compression on vocals within 0.2 dB): the same smooth "breathing" and two-stage release.
+- 2 ms latency (the DAW compensates for it automatically).
 
 # NyashkOpto v1.0.14
 
-- Хвиля на екрані WAVE · GR тепер з плавними краями замість зубчастих стовпчиків.
+- The waveform on the WAVE · GR screen now has smooth edges instead of jagged bars.
 
 # NyashkOpto v1.0.13
 
-- Більше жодних випадкових тріщань через інші копії плагіна: в аудіопотоці бралося глобальне блокування (лишилося від демо-режиму для скріншотів), спільне для всіх копій. Коли Bitwig обробляв кілька доріжок паралельно, один аудіопотік міг чекати на інший і не встигати. Тепер перевірка без блокувань.
+- No more random crackles caused by other copies of the plugin: the audio thread took a global lock (left over from the screenshot demo mode) shared by all copies. When Bitwig processed several tracks in parallel, one audio thread could wait for another and miss its deadline. The check is now lock-free.
 
 # NyashkOpto v1.0.12
 
-- Кілька копій плагіна в одному проєкті тепер відкриваються миттєво: раніше друге вікно відкривалося до 1,5 с, а закриття будь-якого вікна блокувало DAW до 1 с (вікно чекало, поки закриються всі вікна наших плагінів у процесі, а не лише своє). Через це в Bitwig перше вікно могло на секунду зникати.
+- Several copies of the plugin in one project now open instantly: before, the second window took up to 1.5 s to open, and closing any window blocked the DAW for up to 1 s (a window waited for every window of our plugins in the process to close, not just its own). Because of this the first window in Bitwig could disappear for a second.
 
 # NyashkOpto v1.0.11
 
-- Нові кнопки: клавіша сидить у заглибленні панелі, опукла матова, при ввімкненні світиться зсередини, а світло м'яко лягає на панель навколо (раніше світіння обрізалось прямокутною рамкою).
+- New buttons: the key sits in a recess in the panel, convex and matte; when switched on it glows from inside and the light falls softly on the panel around it (before, the glow was clipped by a rectangular frame).
 
 # NyashkOpto v1.0.10
 
-- VU: замість круглого ковпачка — вигнута чорна накладка через усю ширину низу шкали, як у класичних VU-метрах; стрілка виходить з-під неї, напис режиму на накладці.
+- VU: instead of a round cap, a curved black cover across the whole bottom of the scale, like classic VU meters; the needle comes out from under it, the mode label is on the cover.
 
 # NyashkOpto v1.0.9
 
-- Стрілка VU тепер виходить з осі під ковпачком унизу шкали, як у справжнього VU-метра (раніше висіла посеред циферблата).
+- The VU needle now comes out of a pivot under the cap at the bottom of the scale, like a real VU meter (before, it hung in the middle of the dial).
 
 # NyashkOpto v1.0.8
 
-- Шкали, риски, LED і підписи тепер згладжені (малюються в 4 рази більшими й зменшуються), без кривих країв.
-- Світіння адитивне, як у справжніх LED: м'який ореол і яскраве ядро.
-- Плавні анімації: кнопки загоряються й гаснуть, LED-кільця ковзають за ручкою, обідок навколо ручки плавно проявляється.
-- Оптимізація: оновлення екрана 30 разів на секунду (Opto було 60), анімації не додають зайвих перемальовувань.
+- Scales, ticks, LEDs and labels are now anti-aliased (drawn 4 times larger and scaled down), with no jagged edges.
+- Additive glow, like real LEDs: a soft halo and a bright core.
+- Smooth animations: buttons light up and fade out, the LED rings glide after the knob, the rim around a knob fades in smoothly.
+- Optimisation: the screen refreshes 30 times per second (Opto was 60), and the animations add no extra redraws.
 
 # NyashkOpto v1.0.7
 
-- Деталі дизайну: стрілка ручки починається від краю ковпачка (як справжня гравіровка), бокові стінки металевих ручок ловлять світло, навколо ручки, яку крутиш або на яку наводиш, світиться тонкий обідок, LED-кільця без зайвих рисок на маленьких ручках, мітки пікового рівня на LED-шкалах, більші підписи.
+- Design details: the knob pointer starts at the edge of the cap (like a real engraving), the side walls of the metal knobs catch the light, a thin rim glows around the knob you turn or hover, LED rings without extra ticks on the small knobs, peak-level marks on the LED scales, larger labels.
 
 # NyashkOpto v1.0.6
 
-- Новий дизайн: сучасне аналогове залізо. Корпус, ручки, кнопки й екрани відрендерені як справжні фізичні об'єкти: точені алюмінієві ручки з рифленою стінкою, тіні в три шари, анодований метал з подряпинами, пилом і потертими краями, кнопки з підсвіткою, LED-дуги навколо ручок, скло на екранах.
-- Ручки: тягни вгору / вниз (Shift — точно), колесо миші, подвійний клік — значення за замовчуванням, правий клік — ввести число. Значення показується при наведенні.
+- New design: modern analog hardware. The case, knobs, buttons and screens are rendered as real physical objects: machined aluminium knobs with a knurled wall, three-layer shadows, anodised metal with scratches, dust and worn edges, backlit buttons, LED arcs around the knobs, glass over the screens.
+- Knobs: drag up / down (Shift for fine), mouse wheel, double-click for the default value, right-click to type a number. The value is shown on hover.
 
 # NyashkOpto v1.0.5
 
