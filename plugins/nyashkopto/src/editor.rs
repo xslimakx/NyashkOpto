@@ -36,8 +36,16 @@ struct Gui {
 
 /// Runs a tone burst through the compressor with the current settings: per column the input and
 /// output peak. Cheap (a low sample rate), redone only when a setting changes.
+/// (At 48 kHz, as the audio runs: at the 16 kHz it used before, the compressor's look-ahead
+/// detector caught the entry later and the preview showed a burst of 3.9 dB in FIRM - 6.8 dB at
+/// Peak Reduction 70 - where the real output has 2.4-2.6 dB. Still cheap: 0.4 s of audio, redone
+/// only when a setting changes.)
 fn envelope(p: &crate::dsp::Params) -> Vec<[f32; 2]> {
-    const FS: f32 = 16000.0;
+    envelope_at(p, 48000.0)
+}
+fn envelope_at(p: &crate::dsp::Params, fs: f32) -> Vec<[f32; 2]> {
+    #[allow(non_snake_case)]
+    let FS: f32 = fs;
     const COLS: usize = ENV_COLS;
     let mut c = crate::dsp::Comp::new(FS);
     let lat = c.latency();
@@ -327,4 +335,25 @@ pub fn create(params: Arc<OptoParams>, meters: Arc<Meters>) -> Option<Box<dyn Ed
             });
         },
     )
+}
+
+#[cfg(test)]
+mod envtest {
+    /// The ENVELOPE preview shows the burst the audio really has (FIRM: about 2 dB).
+    #[test]
+    fn preview_burst_matches_firm() {
+        for pr in [40.0f32, 70.0] {
+            let p = crate::dsp::Params { peak_reduction: pr, ..crate::dsp::Params::default() };
+            let e = super::envelope(&p);
+            let ne = e.len();
+            let on = (super::ENV_ON / super::ENV_SECS * ne as f32) as usize;
+            let a0 = ((super::ENV_ON + 0.25) / super::ENV_SECS * ne as f32) as usize;
+            let settle = e[a0..ne].iter().map(|c| c[1]).sum::<f32>() / (ne - a0) as f32;
+            let e20 = on + (0.02 / super::ENV_SECS * ne as f32) as usize;
+            let first = e[on..e20].iter().fold(0.0f32, |m, c| m.max(c[1]));
+            let b = 20.0 * (first / settle).log10();
+            eprintln!("PR {pr}: preview burst {b:.1} dB");
+            assert!(b < 3.0, "PR {pr}: preview shows {b:.1} dB");
+        }
+    }
 }
