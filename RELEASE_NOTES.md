@@ -1,3 +1,7 @@
+# NyashkOpto v1.2.1
+
+- The **ENVELOPE** screen now shows the burst the sound really has. It simulated the compressor at 16 kHz, where the look-ahead caught a loud entry later: FIRM showed +3.9 dB (+6.8 dB at Peak Reduction 70) while the real output has +2.4-2.6 dB. The preview now runs at 48 kHz, like the audio. Added a test.
+
 # NyashkOpto v1.2.0
 
 - A new panel under the main one: you can set how the compressor catches loud entries.
